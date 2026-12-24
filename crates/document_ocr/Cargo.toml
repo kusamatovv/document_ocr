@@ -2,6 +2,7 @@
 name = "document-ocr"
 version.workspace = true
 description = "Rust wrapper over the RussianDocsOCR Go service: process supervision and HTTP recognition"
+license = "MIT"
 edition.workspace = true
 rust-version.workspace = true
 readme = "README.md"
