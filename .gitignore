@@ -29,3 +29,15 @@ __pycache__/
 .DS_Store
 Thumbs.db
 # (LICENSES/ is tracked; do not ignore it)
+
+# Agents: symlinks to the shared rust-harness checkout (never commit the links)
+/.agents
+/.opencode
+/.pi
+/.rpi/sessions/
+/.rpi/.resource-lease
+/.rpi/native-packages.lock
+!.rpi/settings.json
+
+Go build output
+crates/document_ocr/go/bin/

@@ -1,11 +1,11 @@
 [workspace]
 resolver = "3"
-members = ["crates/app"]
+members = ["crates/document_ocr"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.100"
+rust-version = "1.100.1"
 
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "warn"          # each unsafe op needs its own unsafe block
@@ -41,6 +41,9 @@ clone_on_ref_ptr = "warn"                # write Rc::clone(&x) so cheap clones a
 redundant_clone = "warn"                 # a clone whose original is never used again
 rc_buffer = "warn"                       # Rc<String> / Rc<Vec<T>>: use Rc<str> / Rc<[T]>
 
+# Evolution.
+exhaustive_enums = "warn"                # public enums are closed unless the spec says otherwise
+
 # Idioms.
 string_add = "warn"                      # build strings with format! or push_str, not +
 wildcard_imports = "warn"                # no glob imports (use super::* in tests is allowed)
@@ -61,3 +64,22 @@ module_name_repetitions = "allow"
 must_use_candidate = "allow"
 module_inception = "allow"               # a leaf module named after its main item is fine
 enum_glob_use = "allow"                  # use Enum::* inside a function that matches on it
+
+# Leftovers and resource handling.
+unimplemented = "warn"                  # no placeholder implementations
+mem_forget = "warn"                     # dropping must run; use ManuallyDrop only deliberately
+let_underscore_must_use = "warn"        # bind or handle a #[must_use] result
+exit = "warn"                           # libraries return errors; only the binary edge exits
+create_dir = "warn"                     # use create_dir_all so nested paths also work
+lossy_float_literal = "warn"            # a float literal that cannot be represented exactly
+
+[workspace.dependencies]
+bytes = "1.12.2"
+command-group = "5.0.1"
+getrandom = "0.4.3"
+reqwest = { version = "0.13.5", default-features = false, features = ["json"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = { version = "2.0.21", default-features = false }
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "fs", "net", "signal", "io-util", "time", "sync"] }
+tracing = "0.1"

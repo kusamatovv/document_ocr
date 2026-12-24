@@ -1,0 +1,24 @@
+[package]
+name = "document-ocr"
+version.workspace = true
+description = "Rust wrapper over the RussianDocsOCR Go service: process supervision and HTTP recognition"
+edition.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+
+[lib]
+name = "document_ocr"
+
+[lints]
+workspace = true
+
+[dependencies]
+bytes.workspace = true
+command-group.workspace = true
+getrandom.workspace = true
+reqwest = { workspace = true, features = ["query", "rustls"] }
+serde.workspace = true
+serde_json.workspace = true
+thiserror = { workspace = true, features = ["std"] }
+tokio.workspace = true
+tracing.workspace = true

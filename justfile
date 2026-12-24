@@ -11,3 +11,8 @@ check:
 fix:
     cargo fmt --all
     alint fix
+
+# Build the vendored RussianDocsOCR Go service (requires Go and OpenCV 4).
+build-ocr:
+    @echo "building Go service under crates/document_ocr/go ..."
+    @if [ -f crates/document_ocr/go/build.sh ]; then bash crates/document_ocr/go/build.sh; else pwsh -NoProfile -File crates/document_ocr/go/build.ps1; fi
