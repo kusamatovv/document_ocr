@@ -1,0 +1,30 @@
+crates/document_ocr/src/transport.rs
+  s_54b91d3d49f721::t_c15807bf7cefe1 812-815,832
+  s_54b91d3d49f721::t_9028e5fa84de04 886,904,910-930
+  s_54b91d3d49f721::t_115a042a8c0b23 931
+crates/document_ocr/src/recognition.rs
+  s_54b91d3d49f721::t_5749f5045a7acf 15-18,29-35
+  s_54b91d3d49f721::t_9c86dafcca12d6 4
+Cargo.lock
+  s_54b91d3d49f721::t_6b1e9bb69bb3fe 158
+Cargo.toml
+  s_54b91d3d49f721::t_210f143def1515 6
+README.md
+  s_54b91d3d49f721::t_7fdcebfdfaee01 23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5546ff004a09a3dd1b3cd0f436b62cb46929a3b7",
+  "prompts": {},
+  "sessions": {
+    "s_54b91d3d49f721": {
+      "agent_id": {
+        "tool": "pi",
+        "id": "01a2bba9-53de-75f1-9987-4682060feb46",
+        "model": "muse-ember-1.1"
+      },
+      "human_author": "kusamatovv <kusamatovv@yandex.ru>"
+    }
+  }
+}
