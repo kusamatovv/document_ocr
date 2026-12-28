@@ -20,7 +20,7 @@ the `DocumentRecognizer` port.
   running service instead of the bundled binary.
 
 ```toml
-document-ocr = { git = "https://github.com/kusamatovv/document_ocr", tag = "v0.1.0" }
+document-ocr = { git = "https://github.com/kusamatovv/document_ocr", tag = "v0.1.1" }
 ```
 
 Gate: `just check`.

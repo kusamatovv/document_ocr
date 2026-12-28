@@ -809,6 +809,10 @@ struct RecognizeField {
     display: String,
     #[serde(default)]
     value: Option<String>,
+    /// Per-field confidence (`conf` in the service JSON); `None`/`null`
+    /// when no detection box owns the field's text.
+    #[serde(default)]
+    conf: Option<f64>,
 }
 
 impl From<RecognizeResponse> for Recognition {
@@ -825,6 +829,7 @@ impl From<RecognizeResponse> for Recognition {
                 name: field.name,
                 display: field.display,
                 value: field.value,
+                confidence: field.conf,
             })
             .collect();
         Self { doc_type, fields }
@@ -878,7 +883,7 @@ mod tests {
             "doc_type": "STS_2019",
             "recognised": true,
             "fields": [
-                {"name": "Last_name_ru", "display": "Фамилия", "value": "ИВАНОВ"}
+                {"name": "Last_name_ru", "display": "Фамилия", "value": "ИВАНОВ", "conf": 0.97}
             ]
         }))
         .expect("ответ сервиса");
@@ -896,9 +901,32 @@ mod tests {
                 name: "Last_name_ru".to_string(),
                 display: "Фамилия".to_string(),
                 value: Some("ИВАНОВ".to_string()),
+                confidence: Some(0.97),
             }],
             "поля сохраняют порядок и значения"
         );
+    }
+
+    #[test]
+    fn missing_or_null_confidence_stays_unknown() {
+        for fields in [
+            json!([{"name": "a", "display": "A", "value": "1"}]),
+            json!([{"name": "a", "display": "A", "value": "1", "conf": null}]),
+        ] {
+            let answer: RecognizeResponse = serde_json::from_value(json!({
+                "doc_type": "STS_2019",
+                "recognised": true,
+                "fields": fields,
+            }))
+            .expect("ответ сервиса");
+
+            let recognition = Recognition::from(answer);
+
+            assert_eq!(
+                recognition.fields[0].confidence, None,
+                "field without conf keeps confidence unknown, not zero"
+            );
+        }
     }
 
     #[test]
